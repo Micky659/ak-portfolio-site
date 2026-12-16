@@ -1,0 +1,269 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import MergeGame from '../islands/MergeGame';
+import RuntimeWalk from '../islands/RuntimeWalk';
+import Mark from '../islands/Mark';
+import SceneViewer from '../components/SceneViewer.astro';
+import { rows, also } from '../data/work';
+import { links } from '../data/site';
+import replay from '../data/replay.json';
+import pipelineFig from '../assets/thesis/fig-4-1-pipeline.png';
+import edit1 from '../assets/thesis/fig-8-1-initial.png';
+import edit2 from '../assets/thesis/fig-8-2-bench.png';
+import edit3 from '../assets/thesis/fig-8-3-bookshelf.png';
+import edit4 from '../assets/thesis/fig-8-4-lamps.png';
+import '../styles/game.css';
+import '../styles/walk.css';
+import '../styles/index.css';
+
+const pr2 = replay.prs.find((p) => p.pr === 2)!;
+const cal = replay.calibration;
+const edits = [
+  { img: edit1, fig: '8.1', text: 'Generated waiting room', t: 'generation 153 s' },
+  { img: edit2, fig: '8.2', text: 'Bench type changed', t: 'edit 40 s' },
+  { img: edit3, fig: '8.3', text: 'Bookshelf moved', t: 'edit 20 s' },
+  { img: edit4, fig: '8.4', text: 'Lamps retextured', t: 'edit 25 s' },
+];
+const rowBySlug = Object.fromEntries(rows.map((r) => [r.slug, r]));
+---
+<Base
+  title="Akshat Kothari: I make AI agents provable"
+  description="Research engineer in Berlin. Agent runtimes with gates, replay and calibrated evaluation. Author of CalibraGate."
+>
+  <section class="hero wrap grid" aria-labelledby="claim">
+    <div class="hero-text">
+      <p class="name" aria-hidden="true">Akshat<br />Kothari</p>
+      <h1 id="claim" class="claim"><span class="sr-only">Akshat Kothari. </span>I make AI agents provable.</h1>
+      <p class="lead hero-lead">
+        Research engineer in Berlin. Previously lead engineer of DLR’s agentic AI platforms, in production for a
+        German federal ministry. Author of CalibraGate.
+      </p>
+      <p class="label hero-hint">Try it → four real pull requests, merge or block</p>
+    </div>
+    <div class="hero-demo">
+      <MergeGame client:load />
+      <noscript>
+        <p class="muted noscript">Turn on JavaScript to play. The gate’s calls on these four pull requests: #1 inconclusive,
+        blocked; #2 regression; #3 pass; #4 stale recording, refused.</p>
+      </noscript>
+    </div>
+  </section>
+
+
+  <section class="section wrap" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title" class="label">§01 Work</h2>
+    </div>
+
+    <div class="index">
+      <div class="index-head label" aria-hidden="true">
+        <span>No</span><span>System</span><span>Status</span><span>Role</span><span>Signal</span><span></span>
+      </div>
+
+      <!-- 01 CalibraGate -->
+      <details class="row">
+        <summary>
+          <span class="mono c-no">{rowBySlug.calibragate.no}</span>
+          <span class="c-sys">{rowBySlug.calibragate.system}</span>
+          <span class="mono c-status">{rowBySlug.calibragate.status}</span>
+          <span class="c-role">{rowBySlug.calibragate.role}</span>
+          <span class="mono c-signal">{rowBySlug.calibragate.signal}</span>
+          <span class="mono c-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="row-body">
+          <p class="row-summary">{rowBySlug.calibragate.summary}</p>
+          <div class="table-scroll">
+            <table class="table">
+              <caption class="sr-only">CalibraGate verdicts on four real pull requests</caption>
+              <thead><tr><th>PR</th><th>Change</th><th>Verdict</th><th class="num">Δ pts</th><th class="num">95% CI</th></tr></thead>
+              <tbody>
+                {replay.prs.slice().sort((a, b) => a.pr - b.pr).map((p) => {
+                  const last = p.steps.at(-1);
+                  return (
+                    <tr>
+                      <td><a href={p.url}>#{p.pr}</a></td>
+                      <td>{p.title}</td>
+                      <td class="nowrap"><Mark verdict={p.verdict as any} /> {p.verdict}</td>
+                      <td class="num">{last ? last.delta.toFixed(1).replace('-', '−') : '—'}</td>
+                      <td class="num nowrap">{last ? `[${last.lo.toFixed(1)}, ${last.hi.toFixed(1)}]`.replaceAll('-', '−') : 'not judged'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="data muted">
+            Judge vs. {cal.labels} blind human labels: Cohen’s κ {cal.kappa.toFixed(2)}, {cal.agreement} of {cal.labels} agree,
+            sensitivity {cal.sensitivity}%, specificity {cal.specificity}%. PR #2 blame: restoring the {pr2.blame?.step} repairs
+            {' '}{pr2.blame?.repaired} of {pr2.blame?.regressed}.
+          </p>
+          <p class="row-links data">
+            <a href="/work/calibragate">Case study →</a>
+            <a class="ext" href={links.pypi}>PyPI</a>
+            <a class="ext" href={links.calibragate}>GitHub</a>
+            <a class="ext" href={links.calibragateReport}>Report</a>
+            <a class="ext" href={links.nordbahn}>nordbahn-claims-agent</a>
+          </p>
+        </div>
+      </details>
+
+      <!-- 02 Avant -->
+      <details class="row">
+        <summary>
+          <span class="mono c-no">{rowBySlug.avant.no}</span>
+          <span class="c-sys">{rowBySlug.avant.system}</span>
+          <span class="mono c-status"><span class="live-dot" aria-hidden="true"></span>{rowBySlug.avant.status}</span>
+          <span class="c-role">{rowBySlug.avant.role}</span>
+          <span class="mono c-signal">{rowBySlug.avant.signal}</span>
+          <span class="mono c-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="row-body">
+          <p class="row-summary">{rowBySlug.avant.summary}</p>
+          <ul class="facts data">
+            <li><span class="label">Planning</span> planner → critic → deterministic policy engine, on every save</li>
+            <li><span class="label">Policy</span> catalogue steps only, whitelisted tools, clamped parameters, at least one human gate</li>
+            <li><span class="label">Retrieval</span> BM25 + dense, fused with Reciprocal Rank Fusion; optional knowledge graph</li>
+            <li><span class="label">Guards</span> prompt-injection and SSRF guards, a sentence-level citation verifier</li>
+            <li><span class="label">Keys</span> runs with no key (simulation), a demo key, or your own</li>
+          </ul>
+          <p class="row-links data">
+            <a class="btn primary" href={links.avant}>Open Avant ↗</a>
+            <a href="/work/avant">Case study →</a>
+            <a class="ext" href={links.avantRepo}>GitHub</a>
+          </p>
+        </div>
+      </details>
+
+      <!-- 03 Text-to-3D -->
+      <details class="row">
+        <summary>
+          <span class="mono c-no">{rowBySlug['text-to-3d'].no}</span>
+          <span class="c-sys">{rowBySlug['text-to-3d'].system}</span>
+          <span class="mono c-status">{rowBySlug['text-to-3d'].status}</span>
+          <span class="c-role">{rowBySlug['text-to-3d'].role}</span>
+          <span class="mono c-signal">{rowBySlug['text-to-3d'].signal}</span>
+          <span class="mono c-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="row-body">
+          <p class="row-summary">{rowBySlug['text-to-3d'].summary}</p>
+          <figure>
+            <div class="figure">
+              <Picture src={pipelineFig} formats={['avif', 'webp']} widths={[640, 1024, 1516]}
+                sizes="(min-width: 1280px) 900px, 100vw"
+                alt="Pipeline: a text prompt goes to the LLM layout module, then the mesh transformer, mesh texturing and scene assembly." />
+            </div>
+            <figcaption class="caption">Fig. 4.1 — The four modules: layout, mesh transformer, texturing, assembly.</figcaption>
+          </figure>
+          <div class="table-scroll">
+            <table class="table">
+              <caption class="sr-only">Proposed mesh transformer against MeshGPT, 1000 meshes per category</caption>
+              <thead>
+                <tr><th>Category</th><th>Model</th><th class="num">Inference s</th><th class="num">FID ↓</th><th class="num">Faces</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Chair</td><td>MeshGPT</td><td class="num">24.18</td><td class="num">17.55</td><td class="num">187</td></tr>
+                <tr><td></td><td>Proposed</td><td class="num">14.78</td><td class="num">11.86</td><td class="num">121</td></tr>
+                <tr><td>Table</td><td>MeshGPT</td><td class="num">24.53</td><td class="num">17.17</td><td class="num">181</td></tr>
+                <tr><td></td><td>Proposed</td><td class="num">17.45</td><td class="num">9.69</td><td class="num">104</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Tables 7.1 and 7.2 of the thesis, 1000 meshes per category.</p>
+
+          <h3 class="label sub">Same prompt, two texturing modes</h3>
+          <SceneViewer />
+
+          <h3 class="label sub">Editing instead of regenerating</h3>
+          <ol class="edits">
+            {edits.map((e) => (
+              <li>
+                <figure>
+                  <div class="figure">
+                    <Picture src={e.img} formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width: 1280px) 220px, 50vw"
+                      alt={`Fig. ${e.fig}: ${e.text}`} />
+                  </div>
+                  <figcaption class="caption">Fig. {e.fig} — {e.text}, {e.t}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ol>
+          <p class="data muted">Three edits took 85 s, 56% of the 153 s initial generation.</p>
+          <p class="row-links data">
+            <a href="/work/text-to-3d">Case study →</a>
+            <a class="ext" href={links.thesisPipeline}>Pipeline</a>
+            <a class="ext" href={links.thesisTransformer}>Mesh transformer</a>
+          </p>
+        </div>
+      </details>
+
+      <!-- 04 Agent runtime -->
+      <details class="row">
+        <summary>
+          <span class="mono c-no">{rowBySlug['agent-runtime'].no}</span>
+          <span class="c-sys">{rowBySlug['agent-runtime'].system}</span>
+          <span class="mono c-status">{rowBySlug['agent-runtime'].status}</span>
+          <span class="c-role">{rowBySlug['agent-runtime'].role}</span>
+          <span class="mono c-signal">{rowBySlug['agent-runtime'].signal}</span>
+          <span class="mono c-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="row-body">
+          <p class="row-summary">{rowBySlug['agent-runtime'].summary}</p>
+          <RuntimeWalk client:visible />
+          <ul class="facts data">
+            <li><span class="label">Products</span> 3 analysis products, ~43 versioned agent prompts</li>
+            <li><span class="label">Sources</span> 8 connectors; a Playwright crawler with OCR</li>
+            <li><span class="label">Reliability</span> ~430 automated tests, architecture fitness tests, CI/CD</li>
+            <li><span class="label">Observability</span> step-level tracing, replay and run diffing</li>
+          </ul>
+          <p class="row-links data"><a href="/work/agent-runtime">Case study →</a></p>
+        </div>
+      </details>
+
+      <!-- 05 berlin-twin -->
+      <details class="row">
+        <summary>
+          <span class="mono c-no">{rowBySlug['berlin-twin'].no}</span>
+          <span class="c-sys">{rowBySlug['berlin-twin'].system}</span>
+          <span class="mono c-status">{rowBySlug['berlin-twin'].status}</span>
+          <span class="c-role">{rowBySlug['berlin-twin'].role}</span>
+          <span class="mono c-signal">{rowBySlug['berlin-twin'].signal}</span>
+          <span class="mono c-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="row-body">
+          <p class="row-summary">{rowBySlug['berlin-twin'].summary}</p>
+          <ol class="stages data">
+            <li><span class="mono">p01</span> video → sharp, evenly spaced images</li>
+            <li><span class="mono">p02</span> images → camera poses</li>
+            <li><span class="mono">p03</span> poses → dense point cloud</li>
+            <li><span class="mono">p04</span> cloud → ground alignment and collision mesh</li>
+            <li><span class="mono">p05</span> poses → Gaussian splat</li>
+            <li><span class="mono">p06</span> cloud → surface classes and existing objects</li>
+            <li><span class="mono">p07</span> publish to the three.js + FastAPI viewer</li>
+          </ol>
+          <p class="data muted">
+            The splat is what the street looks like; the mesh is what it is. Inserted objects land on the real paving.
+            Each of the 14 rules cites its Berlin source, and every verdict shows measured against required.
+          </p>
+          <p class="data muted">PartEASYpation / Co-Urban Studio, a DLR research spin-off in development. Founding team, 2026.</p>
+          <p class="row-links data"><a href="/work/berlin-twin">Case study →</a></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section wrap also" aria-labelledby="also-title">
+    <div class="section-head">
+      <h2 id="also-title" class="label">§02 Also built</h2>
+    </div>
+    <ul class="also-list">
+      {also.map((a) => (
+        <li>
+          <p class="also-what">{a.href ? <a class="quiet ext" href={a.href}>{a.what}</a> : a.what}</p>
+          <p class="mono also-meta">{a.where} · {a.year}</p>
+          <p class="also-note muted">{a.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

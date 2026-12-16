@@ -1,0 +1,164 @@
+---
+import scenes from '../data/scenes.json';
+
+const kb = (b: number) => `${Math.round(b / 1024)} KB`;
+const S = 40; // svg units per metre
+---
+<div class="scene" data-scene-viewer>
+  <p class="data scene-prompt">
+    <span class="label">Prompt</span> “{scenes[0].prompt}”
+  </p>
+
+  <div class="scene-toggle" role="group" aria-label="Texturing method">
+    {scenes.map((s, i) => (
+      <button type="button" class="btn" data-scene={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+        {s.label} · {s.seconds.toFixed(1)} s
+      </button>
+    ))}
+  </div>
+
+  <div class="scene-stage figure">
+    {scenes.map((s, i) => {
+      const W = s.room.w * S;
+      const D = s.room.d * S;
+      return (
+        <svg class="scene-plan" {...(i !== 0 ? { hidden: "" } : {})} data-plan={s.id} viewBox={`-12 -12 ${W + 24} ${D + 24}`}
+          role="img" aria-label={`Top-down layout of the ${s.room.w} by ${s.room.d} metre room with ${s.objects.length} objects`}>
+          {Array.from({ length: s.room.w + 1 }, (_, k) => <line x1={k * S} x2={k * S} y1="0" y2={D} stroke="var(--rule)" />)}
+          {Array.from({ length: s.room.d + 1 }, (_, k) => <line x1="0" x2={W} y1={k * S} y2={k * S} stroke="var(--rule)" />)}
+          <rect x="0" y="0" width={W} height={D} fill="none" stroke="var(--ink)" />
+          {s.objects.map((o) => {
+            const cx = (o.x + s.room.w / 2) * S;
+            const cz = (o.z + s.room.d / 2) * S;
+            return (
+              <g transform={`translate(${cx} ${cz}) rotate(${o.yaw})`}>
+                <rect x={(-o.w * S) / 2} y={(-o.d * S) / 2} width={o.w * S} height={o.d * S}
+                  fill="var(--paper)" stroke="var(--ink)" />
+                <text class="plan-label" x="0" y={o.w * S >= 48 && o.d * S >= 22 ? 4 : ((o.yaw % 180 === 90 ? o.w : o.d) * S) / 2 + 13} text-anchor="middle" transform={`rotate(${-o.yaw})`}>{o.category}</text>
+              </g>
+            );
+          })}
+        </svg>
+      );
+    })}
+    <div class="scene-canvas" data-canvas hidden></div>
+  </div>
+
+  <div class="scene-actions">
+    <button type="button" class="btn" data-load>Load 3D scene (<span data-size>{kb(scenes[0].bytes)}</span>)</button>
+    <p class="data faint" data-status>
+      Layout from the planner's manifest: {scenes[0].room.w} × {scenes[0].room.d} m room, 5 objects.
+    </p>
+  </div>
+  <script type="application/json" data-scenes set:html={JSON.stringify(scenes.map((s) => ({ id: s.id, bytes: s.bytes, room: s.room, label: s.label })))} />
+</div>
+
+<script>
+  type SceneMeta = { id: string; bytes: number; label: string; room: { w: number; d: number; h: number } };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-scene-viewer]')) {
+    const metas: SceneMeta[] = JSON.parse(root.querySelector('[data-scenes]')!.textContent || '[]');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-scene]')];
+    const plans = [...root.querySelectorAll<SVGElement>('[data-plan]')];
+    const canvasBox = root.querySelector<HTMLElement>('[data-canvas]')!;
+    const loadBtn = root.querySelector<HTMLButtonElement>('[data-load]')!;
+    const size = root.querySelector<HTMLElement>('[data-size]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    let active = metas[0].id;
+    let viewer: { show: (id: string) => Promise<void> } | null = null;
+
+    const select = async (id: string) => {
+      active = id;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === id)));
+      plans.forEach((p) => p.toggleAttribute('hidden', p.dataset.plan !== id || viewer !== null));
+      const meta = metas.find((m) => m.id === id)!;
+      size.textContent = `${Math.round(meta.bytes / 1024)} KB`;
+      if (viewer) await viewer.show(id);
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.scene!)));
+
+    loadBtn.addEventListener('click', async () => {
+      loadBtn.disabled = true;
+      status.textContent = 'Loading three.js and the scene…';
+      try {
+        const { createViewer } = await import('../scripts/scene-three');
+        viewer = await createViewer(canvasBox, metas, (msg) => (status.textContent = msg));
+        plans.forEach((p) => p.setAttribute('hidden', ''));
+        canvasBox.hidden = false;
+        await viewer.show(active);
+        loadBtn.hidden = true;
+      } catch (err) {
+        status.textContent = 'The 3D view could not load here. The layout above is the same scene.';
+        loadBtn.disabled = false;
+        console.error(err);
+      }
+    });
+  }
+</script>
+
+<style>
+  .scene {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .scene-prompt .label {
+    margin-right: var(--s-2);
+  }
+
+  .scene-toggle,
+  .scene-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    align-items: center;
+  }
+
+  .scene-stage {
+    aspect-ratio: 16 / 10;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    padding: var(--s-4);
+  }
+
+  .scene-plan,
+  .scene-canvas {
+    grid-area: 1 / 1;
+  }
+
+  .scene-plan {
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .plan-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    fill: var(--ink-2);
+  }
+
+  .scene-canvas {
+    place-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .scene-stage:has(.scene-canvas:not([hidden])) {
+    padding: 0;
+  }
+
+  .scene-canvas[hidden],
+  .scene-plan[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .scene-stage {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

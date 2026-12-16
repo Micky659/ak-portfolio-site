@@ -1,0 +1,405 @@
+/* §00 Would you merge this? The hero game. Sheet on concrete: the well is the lightest surface. */
+.game {
+  background: var(--paper-2);
+  padding: var(--s-5);
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.game .btn:hover {
+  background: var(--paper);
+}
+
+.game .btn.primary:hover {
+  background: var(--ink-2);
+}
+
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.game-head > :first-child {
+  margin-right: auto;
+}
+
+.live-dot {
+  display: inline-block;
+  width: var(--dot);
+  height: var(--dot);
+  background: var(--signal);
+  margin-right: var(--s-1);
+  vertical-align: middle;
+}
+
+.progress {
+  display: flex;
+  gap: var(--s-1);
+  list-style: none;
+  padding: 0;
+}
+
+.progress li {
+  width: 10px;
+  height: 10px;
+  border: var(--hair) solid var(--ink-3);
+}
+
+.progress .now {
+  border: var(--rule-strong) solid var(--ink);
+}
+
+.progress .right {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.progress .wrong {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.pr-head {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.pr-title {
+  font-size: var(--t-lead);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.pr-change {
+  font-size: var(--t-body);
+}
+
+.dash {
+  display: grid;
+  gap: var(--s-1);
+  border-top: var(--hair) solid var(--rule);
+  padding-top: var(--s-3);
+}
+
+.dash-num {
+  font-size: var(--t-h3);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.dash-main {
+  color: var(--ink-3);
+}
+
+/* 99 recorded runs. Small squares: every run, coloured by the judge. Big squares: the human-label sample. */
+.runs {
+  display: grid;
+  grid-template-columns: repeat(33, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: block;
+  margin: 28%;
+  background: var(--ink);
+}
+
+.cell.fail {
+  background: var(--signal);
+}
+
+.cell.sampled {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.cell.sampled:hover,
+.cell.sampled.open {
+  outline: var(--rule-strong) solid var(--ink);
+  outline-offset: 2px;
+}
+
+.cell.sampled.mine::after {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  background: var(--paper-2);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  color: var(--ink-2);
+  font-size: var(--t-mono-xs);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.ring {
+  display: inline-block;
+  margin-inline: 2px var(--s-1);
+  width: 0.75em;
+  height: 0.75em;
+  outline: var(--hair) solid var(--ink);
+  outline-offset: 1px;
+  background: var(--ink);
+}
+
+/* one sampled run */
+.card {
+  display: grid;
+  gap: var(--s-3);
+  border-top: var(--rule-strong) solid var(--ink);
+  padding-top: var(--s-4);
+}
+
+.card-facts {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.card-facts > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: baseline;
+}
+
+.card-facts dd {
+  font-size: var(--t-body);
+  line-height: 1.45;
+}
+
+.card-facts dd.data {
+  font-size: var(--t-mono-s);
+}
+
+.card-out {
+  border-left: var(--rule-strong) solid var(--rule);
+  padding-left: var(--s-3);
+}
+
+.charter summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  min-height: var(--control-h);
+  display: flex;
+  align-items: center;
+}
+
+.charter ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-mono-s);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.charter li.cited {
+  color: var(--ink);
+}
+
+.card-ask,
+.card-answer {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.card-ref {
+  font-size: var(--t-mono-s);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.pair .btn {
+  justify-content: center;
+}
+
+.pair.big .btn {
+  min-height: 56px;
+  font-size: var(--t-body);
+  letter-spacing: 0.01em;
+}
+
+.btn.link {
+  border-color: transparent;
+  padding-inline: 0;
+  color: var(--signal-text);
+}
+
+.game .btn.link:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.decide {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+.gate-live {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.moved {
+  font-weight: 500;
+  color: var(--signal-text);
+}
+
+.interval {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  margin-block: var(--s-2);
+}
+
+.interval .ax {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+
+
+.verdict-line {
+  display: flex;
+  gap: var(--s-2);
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: var(--t-mono-s);
+  line-height: 1.5;
+}
+
+.verdict-word {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.result {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  border-top: var(--rule-strong) solid var(--ink);
+  padding-top: var(--s-4);
+}
+
+.result > .gate-live {
+  justify-self: stretch;
+}
+
+.result-call {
+  font-size: var(--t-lead);
+  font-weight: 500;
+}
+
+.lesson {
+  max-width: var(--measure);
+}
+
+.diff {
+  white-space: pre-wrap;
+  background: var(--paper);
+  padding: var(--s-3);
+  font-size: var(--t-mono-xs);
+  line-height: 1.6;
+}
+
+.game-score .mono {
+  font-size: var(--t-h2);
+  margin-right: var(--s-2);
+}
+
+.summary {
+  list-style: none;
+  padding: 0;
+  border-top: var(--hair) solid var(--rule);
+}
+
+.summary li {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr) 7em 11em;
+  gap: var(--s-3);
+  align-items: baseline;
+  padding-block: var(--s-2);
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+.game-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  border-top: var(--hair) solid var(--rule);
+  padding-top: var(--s-4);
+}
+
+.game-links {
+  display: flex;
+  gap: var(--s-4);
+  margin-left: auto;
+}
+
+.game-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+}
+
+@media (max-width: 767px) {
+  .game {
+    padding: var(--s-4);
+  }
+
+  .runs {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+
+  .dash-num {
+    font-size: var(--t-lead);
+  }
+
+  .interval .ax {
+    font-size: 22px;
+  }
+
+  .card-facts > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .summary li {
+    grid-template-columns: 2.5em minmax(0, 1fr);
+  }
+
+  .summary li > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+
+  .game-links {
+    margin-left: 0;
+  }
+}

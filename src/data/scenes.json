@@ -1,0 +1,144 @@
+[
+ {
+  "id": "e7c2",
+  "label": "Diffusion",
+  "method": "diffusion",
+  "prompt": "A piano against the left wall, a bench in front of it, a chair on the right side with a table beside it, and a lamp above the table.",
+  "seconds": 1012.68,
+  "room": {
+   "w": 7,
+   "d": 9,
+   "h": 3,
+   "units": "meters"
+  },
+  "bytes": 854644,
+  "objects": [
+   {
+    "id": "piano_0",
+    "category": "piano",
+    "faces": 122,
+    "x": -2.25,
+    "z": -0.211,
+    "w": 1.2,
+    "d": 1.6,
+    "yaw": 270,
+    "textured_by": "TEXTurePaper"
+   },
+   {
+    "id": "bench_0",
+    "category": "bench",
+    "faces": 294,
+    "x": -0.602,
+    "z": -0.452,
+    "w": 1.4,
+    "d": 0.4,
+    "yaw": 90,
+    "textured_by": "TEXTurePaper"
+   },
+   {
+    "id": "chair_0",
+    "category": "chair",
+    "faces": 115,
+    "x": 1.8,
+    "z": 0,
+    "w": 0.46,
+    "d": 0.6,
+    "yaw": 180,
+    "textured_by": "TEXTurePaper"
+   },
+   {
+    "id": "table_0",
+    "category": "table",
+    "faces": 258,
+    "x": 1.764,
+    "z": -0.843,
+    "w": 1.5,
+    "d": 0.65,
+    "yaw": 0,
+    "textured_by": "TEXTurePaper"
+   },
+   {
+    "id": "lamp_0",
+    "category": "lamp",
+    "faces": 213,
+    "x": 2.9,
+    "z": 0.66,
+    "w": 0.6,
+    "d": 0.6,
+    "yaw": 0,
+    "textured_by": "TEXTurePaper"
+   }
+  ]
+ },
+ {
+  "id": "7a44",
+  "label": "Gen-and-map",
+  "method": "gen_and_map",
+  "prompt": "A piano against the left wall, a bench in front of it, a chair on the right side with a table beside it, and a lamp above the table.",
+  "seconds": 288.31,
+  "room": {
+   "w": 7,
+   "d": 9,
+   "h": 3,
+   "units": "meters"
+  },
+  "bytes": 288492,
+  "objects": [
+   {
+    "id": "piano_0",
+    "category": "piano",
+    "faces": 122,
+    "x": -2.327,
+    "z": -0.322,
+    "w": 1.2,
+    "d": 1.6,
+    "yaw": 90,
+    "textured_by": "fast_gen_and_map"
+   },
+   {
+    "id": "bench_0",
+    "category": "bench",
+    "faces": 228,
+    "x": -0.7,
+    "z": -0.392,
+    "w": 1.4,
+    "d": 0.4,
+    "yaw": 90,
+    "textured_by": "fast_gen_and_map"
+   },
+   {
+    "id": "chair_0",
+    "category": "chair",
+    "faces": 136,
+    "x": 2.5,
+    "z": 0,
+    "w": 0.46,
+    "d": 0.6,
+    "yaw": 180,
+    "textured_by": "fast_gen_and_map"
+   },
+   {
+    "id": "table_0",
+    "category": "table",
+    "faces": 65,
+    "x": 2.5,
+    "z": -1,
+    "w": 1.5,
+    "d": 0.65,
+    "yaw": 180,
+    "textured_by": "fast_gen_and_map"
+   },
+   {
+    "id": "lamp_0",
+    "category": "lamp",
+    "faces": 312,
+    "x": 2.9,
+    "z": -2.3,
+    "w": 0.6,
+    "d": 0.6,
+    "yaw": 0,
+    "textured_by": "fast_gen_and_map"
+   }
+  ]
+ }
+]

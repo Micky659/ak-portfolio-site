@@ -1,0 +1,322 @@
+{
+ "source": "https://github.com/Micky659/nordbahn-claims-agent",
+ "tool": "calibragate 0.2.0",
+ "seed": 659,
+ "prs": [
+  {
+   "pr": 2,
+   "title": "Trust the passenger's reported delay instead of the delay feed",
+   "url": "https://github.com/Micky659/nordbahn-claims-agent/pull/2",
+   "branch": "perf/trust-reported-delay",
+   "margin": 5.0,
+   "cases": 33,
+   "verdict": "REGRESSION",
+   "reason": "the pass rate dropped: the whole 95% interval [\u221295.8, \u221262.1] pts lies below zero",
+   "needed_cases": null,
+   "case_status": {
+    "regressed": 29,
+    "same_pass": 3,
+    "flaky": 1
+   },
+   "blocking": [
+    "11 case(s) break error-level contract rules that held on the baseline"
+   ],
+   "blame": {
+    "step": "resolver",
+    "label": "chat:resolver",
+    "root_cause": 27,
+    "repaired": 28,
+    "regressed": 29,
+    "others": [
+     {
+      "label": "chat:writer",
+      "root_cause": 1
+     },
+     {
+      "label": "execute_tool:search_charter",
+      "root_cause": 1
+     },
+     {
+      "label": "execute_tool:compute_compensation",
+      "root_cause": 0
+     },
+     {
+      "label": "chat:intake",
+      "root_cause": 0
+     },
+     {
+      "label": "chat:resolver",
+      "root_cause": 0
+     }
+    ]
+   },
+   "steps": [
+    {
+     "labels": 0,
+     "labels_base": 0,
+     "labels_cand": 0,
+     "method": "raw",
+     "verdict": "REGRESSION",
+     "base": 99.0,
+     "cand": 14.1,
+     "delta": -84.8,
+     "lo": -97.3,
+     "hi": -72.4,
+     "reason": "the pass rate dropped: the whole 95% interval [\u221297.3, \u221272.4] pts lies below zero",
+     "method_reason": "no current calibration and too few sampled labels: the judge's verdicts are used as truth (uncalibrated)"
+    },
+    {
+     "labels": 10,
+     "labels_base": 6,
+     "labels_cand": 4,
+     "method": "raw",
+     "verdict": "REGRESSION",
+     "base": 99.0,
+     "cand": 14.1,
+     "delta": -84.8,
+     "lo": -97.3,
+     "hi": -72.4,
+     "reason": "the pass rate dropped: the whole 95% interval [\u221297.3, \u221272.4] pts lies below zero",
+     "method_reason": "requested method 'ppi' is unavailable; fell back to raw"
+    },
+    {
+     "labels": 18,
+     "labels_base": 11,
+     "labels_cand": 7,
+     "method": "raw",
+     "verdict": "REGRESSION",
+     "base": 99.0,
+     "cand": 14.1,
+     "delta": -84.8,
+     "lo": -97.3,
+     "hi": -72.4,
+     "reason": "the pass rate dropped: the whole 95% interval [\u221297.3, \u221272.4] pts lies below zero",
+     "method_reason": "requested method 'ppi' is unavailable; fell back to raw"
+    },
+    {
+     "labels": 27,
+     "labels_base": 16,
+     "labels_cand": 11,
+     "method": "ppi",
+     "verdict": "REGRESSION",
+     "base": 99.0,
+     "cand": 20.2,
+     "delta": -78.8,
+     "lo": -95.6,
+     "hi": -62.0,
+     "reason": "the pass rate dropped: the whole 95% interval [\u221295.6, \u221262.0] pts lies below zero",
+     "method_reason": "per-version PPI++ with 16 + 11 human labels sampled from these runs; does not assume the judge errs the same way on both versions"
+    },
+    {
+     "labels": 35,
+     "labels_base": 21,
+     "labels_cand": 14,
+     "method": "ppi",
+     "verdict": "REGRESSION",
+     "base": 99.2,
+     "cand": 20.2,
+     "delta": -79.0,
+     "lo": -95.8,
+     "hi": -62.1,
+     "reason": "the pass rate dropped: the whole 95% interval [\u221295.8, \u221262.1] pts lies below zero",
+     "method_reason": "per-version PPI++ with 21 + 14 human labels sampled from these runs; does not assume the judge errs the same way on both versions"
+    }
+   ]
+  },
+  {
+   "pr": 1,
+   "title": "Drop the calculator tool; the model does the arithmetic itself",
+   "url": "https://github.com/Micky659/nordbahn-claims-agent/pull/1",
+   "branch": "perf/drop-calculator-tool",
+   "margin": 5.0,
+   "cases": 33,
+   "verdict": "INCONCLUSIVE",
+   "reason": "the interval [\u22127.9, +1.6] pts spans both the \u22125-point margin and zero; the evidence cannot yet separate a regression from noise",
+   "needed_cases": 43,
+   "case_status": {
+    "same_pass": 30,
+    "flaky": 2,
+    "regressed": 1
+   },
+   "blocking": [],
+   "blame": null,
+   "steps": [
+    {
+     "labels": 0,
+     "labels_base": 0,
+     "labels_cand": 0,
+     "method": "raw",
+     "verdict": "INCONCLUSIVE",
+     "base": 99.0,
+     "cand": 97.0,
+     "delta": -2.0,
+     "lo": -6.9,
+     "hi": 2.9,
+     "reason": "the interval [\u22126.9, +2.9] pts spans both the \u22125-point margin and zero; the evidence cannot yet separate a regression from noise",
+     "method_reason": "no current calibration and too few sampled labels: the judge's verdicts are used as truth (uncalibrated)"
+    },
+    {
+     "labels": 9,
+     "labels_base": 6,
+     "labels_cand": 3,
+     "method": "raw",
+     "verdict": "INCONCLUSIVE",
+     "base": 99.0,
+     "cand": 97.0,
+     "delta": -2.0,
+     "lo": -6.9,
+     "hi": 2.9,
+     "reason": "the interval [\u22126.9, +2.9] pts spans both the \u22125-point margin and zero; the evidence cannot yet separate a regression from noise",
+     "method_reason": "requested method 'ppi' is unavailable; fell back to raw"
+    },
+    {
+     "labels": 16,
+     "labels_base": 11,
+     "labels_cand": 5,
+     "method": "raw",
+     "verdict": "INCONCLUSIVE",
+     "base": 99.0,
+     "cand": 97.0,
+     "delta": -2.0,
+     "lo": -6.9,
+     "hi": 2.9,
+     "reason": "the interval [\u22126.9, +2.9] pts spans both the \u22125-point margin and zero; the evidence cannot yet separate a regression from noise",
+     "method_reason": "requested method 'ppi' is unavailable; fell back to raw"
+    },
+    {
+     "labels": 23,
+     "labels_base": 16,
+     "labels_cand": 7,
+     "method": "raw",
+     "verdict": "INCONCLUSIVE",
+     "base": 99.0,
+     "cand": 97.0,
+     "delta": -2.0,
+     "lo": -6.9,
+     "hi": 2.9,
+     "reason": "the interval [\u22126.9, +2.9] pts spans both the \u22125-point margin and zero; the evidence cannot yet separate a regression from noise",
+     "method_reason": "requested method 'ppi' is unavailable; fell back to raw"
+    },
+    {
+     "labels": 30,
+     "labels_base": 21,
+     "labels_cand": 9,
+     "method": "ppi",
+     "verdict": "INCONCLUSIVE",
+     "base": 99.2,
+     "cand": 96.0,
+     "delta": -3.2,
+     "lo": -7.9,
+     "hi": 1.6,
+     "reason": "the interval [\u22127.9, +1.6] pts spans both the \u22125-point margin and zero; the evidence cannot yet separate a regression from noise",
+     "method_reason": "per-version PPI++ with 21 + 9 human labels sampled from these runs; does not assume the judge errs the same way on both versions"
+    }
+   ]
+  },
+  {
+   "pr": 3,
+   "title": "Never state an amount when a claim cannot be decided",
+   "url": "https://github.com/Micky659/nordbahn-claims-agent/pull/3",
+   "branch": "fix/need-info-without-amount",
+   "margin": 5.0,
+   "cases": 33,
+   "verdict": "PASS",
+   "reason": "non-inferior: the lower bound \u22121.1 pts is above the \u22125-point margin",
+   "needed_cases": null,
+   "case_status": {
+    "same_pass": 32,
+    "flaky": 1
+   },
+   "blocking": [],
+   "blame": null,
+   "steps": [
+    {
+     "labels": 0,
+     "labels_base": 0,
+     "labels_cand": 0,
+     "method": "raw",
+     "verdict": "PASS",
+     "base": 99.0,
+     "cand": 100.0,
+     "delta": 1.0,
+     "lo": -1.0,
+     "hi": 3.0,
+     "reason": "non-inferior: the lower bound \u22121.0 pts is above the \u22125-point margin",
+     "method_reason": "no current calibration and too few sampled labels: the judge's verdicts are used as truth (uncalibrated)"
+    },
+    {
+     "labels": 9,
+     "labels_base": 6,
+     "labels_cand": 3,
+     "method": "raw",
+     "verdict": "PASS",
+     "base": 99.0,
+     "cand": 100.0,
+     "delta": 1.0,
+     "lo": -1.0,
+     "hi": 3.0,
+     "reason": "non-inferior: the lower bound \u22121.0 pts is above the \u22125-point margin",
+     "method_reason": "requested method 'ppi' is unavailable; fell back to raw"
+    },
+    {
+     "labels": 17,
+     "labels_base": 11,
+     "labels_cand": 6,
+     "method": "raw",
+     "verdict": "PASS",
+     "base": 99.0,
+     "cand": 100.0,
+     "delta": 1.0,
+     "lo": -1.0,
+     "hi": 3.0,
+     "reason": "non-inferior: the lower bound \u22121.0 pts is above the \u22125-point margin",
+     "method_reason": "requested method 'ppi' is unavailable; fell back to raw"
+    },
+    {
+     "labels": 25,
+     "labels_base": 16,
+     "labels_cand": 9,
+     "method": "ppi",
+     "verdict": "PASS",
+     "base": 99.0,
+     "cand": 100.0,
+     "delta": 1.0,
+     "lo": -1.0,
+     "hi": 3.0,
+     "reason": "non-inferior: the lower bound \u22121.0 pts is above the \u22125-point margin",
+     "method_reason": "per-version PPI++ with 16 + 9 human labels sampled from these runs; does not assume the judge errs the same way on both versions"
+    },
+    {
+     "labels": 33,
+     "labels_base": 21,
+     "labels_cand": 12,
+     "method": "ppi",
+     "verdict": "PASS",
+     "base": 99.2,
+     "cand": 100.0,
+     "delta": 0.8,
+     "lo": -1.1,
+     "hi": 2.8,
+     "reason": "non-inferior: the lower bound \u22121.1 pts is above the \u22125-point margin",
+     "method_reason": "per-version PPI++ with 21 + 12 human labels sampled from these runs; does not assume the judge errs the same way on both versions"
+    }
+   ]
+  },
+  {
+   "pr": 4,
+   "title": "Reword one sentence of the intake prompt, without re-recording",
+   "url": "https://github.com/Micky659/nordbahn-claims-agent/pull/4",
+   "branch": "chore/tidy-intake-prompt",
+   "verdict": "STALE",
+   "reason": "the recording no longer matches the code, so the gate refuses to judge old answers",
+   "steps": []
+  }
+ ],
+ "calibration": {
+  "kappa": 0.95,
+  "labels": 56,
+  "agreement": 55,
+  "sensitivity": 97.9,
+  "specificity": 100.0
+ }
+}

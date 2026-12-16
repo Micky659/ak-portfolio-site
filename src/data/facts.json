@@ -1,0 +1,16 @@
+{
+  "_note": "Every number the site may render, with its source. tools/truth/check_facts.mjs fails the build on any other number. Values from src/data/replay.json and scenes.json are allowed automatically.",
+  "facts": [
+    { "source": "CV (Dec 2026): DLR", "numbers": ["2024", "2026", "24", "43", "3", "8", "4", "430", "20"], "claims": "Aug 2024 – Nov 2026; 24-agent pipeline; ~43 prompts; 3 products; 8 connectors; 4 search providers; ~430 tests; 20-year corpus" },
+    { "source": "CV (Dec 2026): voice-to-image app", "numbers": ["8", "2026"], "claims": "<8 s generation; IAA Hannover 2026" },
+    { "source": "CV (Dec 2026): education and leadership", "numbers": ["1.0", "2023", "2025", "2024"], "claims": "thesis grade 1.0; FSR-AI 2023–2025; event December 2024" },
+    { "source": "CV (Dec 2026): PartEASYpation", "numbers": ["7", "14", "2026"], "claims": "7-stage pipeline; 14 rules; founding team 2026" },
+    { "source": "CV + calibragate/README.md", "numbers": ["99.2", "20.2", "95.8", "62.1", "28", "29", "0.95", "56", "55", "97.9", "100", "96.0", "7.9", "1.6", "1.1", "2.8", "80", "5", "33", "4", "0.2.0", "2", "1"], "claims": "PR verdicts and intervals; blame 28 of 29; κ 0.95 on 56 labels; 80% threshold example; 5-point margin; 33 cases; PR numbers" },
+    { "source": "PartEasy_codebase/README.md", "numbers": ["14", "11", "7"], "claims": "14 rules, 11 categories, 7 stages" },
+    { "source": "Thesis abstract and §9.1", "numbers": ["29", "39", "32", "44", "35", "56", "99", "40", "1", "5", "4", "17", "68", "90", "60", "75", "100", "12", "3", "8"], "claims": "speedup, FID, polygon reduction, editing 56%, precision, 40 scenes, 1–5 and 4–17 minutes, planner 68–90% latency, 5–8 s and 60–90 s texturing, 100%/75% precision, 1–3 and 8–12 objects" },
+    { "source": "Thesis Tables 7.1 and 7.2", "numbers": ["7.1", "7.2", "1000", "24.18", "14.78", "24.53", "17.45", "17.55", "11.86", "17.17", "9.69", "187", "121", "181", "104"], "claims": "inference seconds, FID, face counts; 1000 meshes per category" },
+    { "source": "Thesis Figures 4.1 and 8.1–8.4", "numbers": ["4.1", "8.1", "8.2", "8.3", "8.4", "153", "40", "20", "25", "85"], "claims": "figure numbers; generation 153 s; edits 40, 20 and 25 s (85 s total)" },
+    { "source": "Public GitHub repos", "numbers": ["2021", "2023", "2026"], "claims": "repo dates for earlier models, nordbahn-claims-agent and Vichar" },
+    { "source": "Site structure", "numbers": ["404", "0", "01", "02", "03", "04", "05", "06"], "claims": "page and row numbering" }
+  ]
+}

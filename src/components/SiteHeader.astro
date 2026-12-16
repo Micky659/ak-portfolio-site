@@ -1,0 +1,50 @@
+---
+import { links } from '../data/site';
+const home = Astro.url.pathname === '/';
+---
+<header class="site-header wrap">
+  <a class="quiet mark-ak mono" href="/" aria-label="Akshat Kothari, home" aria-current={home ? 'page' : undefined}>AK</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a class="quiet" href="/#work">Work</a></li>
+      <li><a class="quiet ext" href={links.cv}>CV</a></li>
+      <li><a class="quiet ext" href={links.github}>GitHub</a></li>
+      <li><a class="quiet" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--s-8);
+    border-bottom: var(--hair) solid var(--rule);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--t-mono-s);
+  }
+
+  .mark-ak {
+    min-width: var(--control-h);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--s-5);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-h);
+  }
+
+  @media (max-width: 479px) {
+    ul {
+      gap: var(--s-4);
+    }
+  }
+</style>

@@ -1,0 +1,104 @@
+/* The only file allowed to hold raw colour values and the spacing scale. */
+:root {
+  /* concrete: the page is Berlin Sichtbeton grey; wells (the game, figures) are the lightest sheet on it */
+  --paper: #e2e2de;
+  --paper-2: #f7f7f5;
+  --rule: #bdbdb7;
+
+  /* ink */
+  --ink: #111111;
+  --ink-2: #383836;
+  --ink-3: #5b5b57;
+
+  /* the one hue */
+  --signal: #d9381e;
+  --signal-text: #b02f18;
+
+  --focus: var(--signal);
+  --selection-bg: #111111;
+  --selection-fg: #e2e2de;
+
+  /* type scale */
+  --t-mono-xs: 0.75rem;
+  --t-mono-s: 0.875rem;
+  --t-body: 1.0625rem;
+  --t-lead: 1.375rem;
+  --t-h3: 1.75rem;
+  --t-h2: 2.5rem;
+  --t-h1: clamp(2.75rem, 6vw, 5rem);
+  --t-name: clamp(3.5rem, 11vw, 9rem);
+
+  /* spacing (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 192px;
+
+  /* grid */
+  --margin: 20px;
+  --gutter: 16px;
+  --max: 1344px;
+  --measure: 33rem; /* ≈ 75 characters of Instrument Sans at 17px; ch units run long in this narrow face */
+  --row-max: 920px;
+
+  /* lines */
+  --hair: 1px;
+  --rule-strong: 2px;
+  --rail: 2px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --d-fast: 120ms;
+  --d-base: 200ms;
+  --d-data: 320ms;
+
+  /* controls */
+  --control-h: 44px;
+  --dot: 6px;
+  --hatch: 3px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --margin: 32px;
+    --gutter: 20px;
+    --control-h: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --margin: 48px;
+    --gutter: 24px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121211;
+    --paper-2: #1c1b19;
+    --rule: #34332f;
+    --ink: #edeae3;
+    --ink-2: #bdb9b0;
+    --ink-3: #8e8a82;
+    --signal: #f04a2a;
+    --signal-text: #ff6a4a;
+    --selection-bg: #edeae3;
+    --selection-fg: #121211;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-fast: 0ms;
+    --d-base: 0ms;
+    --d-data: 0ms;
+  }
+}

@@ -1,0 +1,102 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.title}: Akshat Kothari`} description={d.dek}>
+  <article class="wrap case">
+    <p class="label case-crumb"><a class="quiet" href="/#work">§01 Work</a> / {d.no}</p>
+    <header class="grid case-head">
+      <h1 class="case-title">{d.title}</h1>
+      <p class="lead case-dek">{d.dek}</p>
+      <dl class="case-meta data">
+        <div><dt class="label">Period</dt><dd>{d.period}</dd></div>
+        <div><dt class="label">Role</dt><dd>{d.role}</dd></div>
+        <div><dt class="label">Stack</dt><dd>{d.stack.join(' · ')}</dd></div>
+        {d.links.length > 0 && (
+          <div><dt class="label">Links</dt><dd class="case-links">{d.links.map((l) => <a class="ext" href={l.href}>{l.label}</a>)}</dd></div>
+        )}
+      </dl>
+    </header>
+    <div class="grid">
+      <div class="prose case-body"><Content /></div>
+    </div>
+    <p class="data case-back"><a href="/#work">← All work</a></p>
+  </article>
+</Base>
+
+<style>
+  .case {
+    padding-top: var(--s-7);
+  }
+
+  .case-head {
+    row-gap: var(--s-5);
+    border-bottom: var(--hair) solid var(--ink);
+    padding-bottom: var(--s-7);
+    margin: var(--s-5) 0 var(--s-7);
+  }
+
+  .case-title {
+    grid-column: 1 / -1;
+    font-size: var(--t-h1);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  .case-dek {
+    grid-column: 1 / -1;
+    max-width: var(--measure);
+  }
+
+  .case-meta {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .case-meta > div {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    gap: var(--s-3);
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+
+  .case-body {
+    grid-column: 1 / -1;
+  }
+
+  .case-back {
+    margin-top: var(--s-8);
+  }
+
+  @media (min-width: 1280px) {
+    .case-title,
+    .case-dek {
+      grid-column: 3 / 11;
+    }
+
+    .case-meta,
+    .case-body {
+      grid-column: 3 / 10;
+    }
+
+    .case-back {
+      padding-left: calc((100% + var(--gutter)) / 12 * 2);
+    }
+  }
+</style>
