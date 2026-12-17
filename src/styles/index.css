@@ -298,3 +298,38 @@
   gap: var(--s-2);
   max-width: var(--measure);
 }
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.edu-role {
+  display: block;
+}
+
+@media (min-width: 1280px) {
+  .edu-notes {
+    max-width: none;
+  }
+
+  .edu-role {
+    white-space: nowrap;
+  }
+
+  /* Status starts where the Other works description column starts (3fr + 2fr of 12, two gutters). */
+  .index-head,
+  .row > summary {
+    column-gap: var(--gutter);
+    grid-template-columns:
+      var(--s-6)
+      calc((100% - 2 * var(--gutter)) * 5 / 12 - var(--s-6))
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      var(--s-5);
+  }
+
+  .row-body {
+    padding-left: calc(var(--s-6) + var(--gutter));
+    max-width: calc(var(--s-6) + var(--gutter) + var(--row-max));
+  }
+}
