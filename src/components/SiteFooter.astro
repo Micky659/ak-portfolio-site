@@ -1,39 +1,22 @@
 ---
 import { links } from '../data/site';
 ---
-<footer class="site-footer wrap" id="contact">
-  <div class="grid">
-    <p class="label foot-label">§ Contact</p>
-    <div class="foot-body">
-      <p class="foot-mail"><a href={links.email}>{links.emailText}</a></p>
-      <ul class="foot-links data">
-        <li><a class="ext" href={links.cv}>CV</a></li>
-        <li><a class="ext" href={links.github}>GitHub</a></li>
-        <li><a class="ext" href={links.linkedin}>LinkedIn</a></li>
-        <li><a class="ext" href={links.pypi}>PyPI</a></li>
-      </ul>
-    </div>
+<footer class="site-footer wrap" id="contact" aria-labelledby="contact-title">
+  <div class="section-head">
+    <h2 id="contact-title" class="h2">Contact</h2>
   </div>
-  <p class="label foot-base">Akshat Kothari · Berlin · Set in Instrument Sans and IBM Plex Mono</p>
+  <p class="foot-mail"><a href={links.email}>{links.emailText}</a></p>
+  <ul class="foot-links data">
+    <li><a class="ext" href={links.cv}>CV</a></li>
+    <li><a class="ext" href={links.github}>GitHub</a></li>
+    <li><a class="ext" href={links.linkedin}>LinkedIn</a></li>
+    <li><a class="ext" href={links.pypi}>PyPI</a></li>
+  </ul>
 </footer>
 
 <style>
   .site-footer {
-    border-top: var(--rule-strong) solid var(--ink);
-    padding-top: var(--s-3);
-    padding-bottom: var(--s-7);
-    margin-top: var(--s-8);
-  }
-
-  .foot-label {
-    grid-column: 1 / -1;
-    margin-bottom: var(--s-5);
-  }
-
-  .foot-body {
-    grid-column: 1 / -1;
-    display: grid;
-    gap: var(--s-5);
+    padding-bottom: var(--s-9);
   }
 
   .foot-mail {
@@ -47,6 +30,7 @@ import { links } from '../data/site';
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2) var(--s-5);
+    margin-top: var(--s-4);
   }
 
   .foot-links a {
@@ -57,21 +41,7 @@ import { links } from '../data/site';
 
   @media (max-width: 479px) {
     .foot-mail {
-      font-size: var(--t-body);
-    }
-  }
-
-  .foot-base {
-    margin-top: var(--s-8);
-  }
-
-  @media (min-width: 1280px) {
-    .foot-label {
-      grid-column: 1 / 3;
-    }
-
-    .foot-body {
-      grid-column: 3 / 10;
+      font-size: var(--t-lead);
     }
   }
 </style>

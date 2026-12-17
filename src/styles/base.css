@@ -373,3 +373,12 @@ a.quiet {
 .table-scroll {
   overflow-x: auto;
 }
+
+.live-dot {
+  display: inline-block;
+  width: var(--dot);
+  height: var(--dot);
+  background: var(--signal);
+  margin-right: var(--s-1);
+  vertical-align: middle;
+}

@@ -100,12 +100,6 @@ export const also: Also[] = [
     href: 'https://github.com/Micky659/Private-AI-companion-app',
   },
   {
-    what: 'FSR-AI, BTU Cottbus',
-    where: 'Student council',
-    year: '2023–2025',
-    note: 'First vice president. Hosted the university’s largest tech event in December 2024, with a live hackathon.',
-  },
-  {
     what: 'Earlier models',
     where: 'Open source',
     year: '2021–2023',

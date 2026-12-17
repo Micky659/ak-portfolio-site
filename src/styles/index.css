@@ -35,6 +35,8 @@
 
 .hero-hint {
   margin-top: var(--s-6);
+  max-width: 38ch;
+  color: var(--ink-2);
 }
 
 @media (min-width: 1280px) {
@@ -60,7 +62,7 @@
 .index-head,
 .row > summary {
   display: grid;
-  grid-template-columns: 3ch minmax(0, 1fr) var(--s-5);
+  grid-template-columns: var(--s-6) minmax(0, 1fr) var(--s-5);
   column-gap: var(--s-4);
   align-items: baseline;
 }
@@ -72,10 +74,8 @@
 
 .index-head span:nth-child(3),
 .index-head span:nth-child(4),
-.index-head span:nth-child(5),
 .c-status,
-.c-role,
-.c-signal {
+.c-role {
   display: none;
 }
 
@@ -129,8 +129,7 @@
   font-weight: 500;
 }
 
-.c-status,
-.c-signal {
+.c-status {
   font-size: var(--t-mono-s);
 }
 
@@ -228,7 +227,7 @@
 @media (min-width: 768px) {
   .index-head,
   .row > summary {
-    grid-template-columns: 3ch minmax(0, 2.2fr) minmax(0, 1.2fr) minmax(0, 1.1fr) var(--s-5);
+    grid-template-columns: var(--s-6) minmax(0, 2.4fr) minmax(0, 1.2fr) minmax(0, 1fr) var(--s-5);
   }
 
   .index-head span:nth-child(3),
@@ -239,23 +238,13 @@
   }
 
   .row-body {
-    padding-left: calc(3ch + var(--s-4));
+    padding-left: calc(var(--s-6) + var(--s-4));
   }
 }
 
 @media (min-width: 1280px) {
-  .index-head,
-  .row > summary {
-    grid-template-columns: 3ch minmax(0, 2.4fr) minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1fr) var(--s-5);
-  }
-
-  .index-head span:nth-child(5),
-  .c-signal {
-    display: block;
-  }
-
   .row-body {
-    max-width: calc(3ch + var(--s-4) + var(--row-max));
+    max-width: calc(var(--s-6) + var(--s-4) + var(--row-max));
   }
 
   .edits {
@@ -263,12 +252,14 @@
   }
 }
 
-/* ---------- also built ---------- */
-.also-list {
+/* ---------- more work, education ---------- */
+.also-list,
+.edu-list {
   border-top: var(--hair) solid var(--ink);
 }
 
-.also-list li {
+.also-list li,
+.edu-list li {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--s-1);
@@ -290,9 +281,20 @@
 }
 
 @media (min-width: 1280px) {
-  .also-list li {
+  .also-list li,
+.edu-list li {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 7fr);
     column-gap: var(--gutter);
     align-items: baseline;
   }
+}
+
+.edu-what {
+  font-weight: 500;
+}
+
+.edu-notes {
+  display: grid;
+  gap: var(--s-2);
+  max-width: var(--measure);
 }
